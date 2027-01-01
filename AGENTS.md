@@ -7,7 +7,7 @@ Haushalts-App für zwei Personen (`a` und `b`), Bedienung vor allem auf dem iPho
 2. **Nur in `quelle/` ändern.** `app/index.html` entsteht durch `python3 bauen.py` und wird nicht eingecheckt.
 3. **Keine Geheimnisse in den Code oder ins Repository:** kein Haus-Schlüssel (`#haus=…`), keine Adresse des Weiterleiters, keine privaten Schlüssel. Das Repository ist öffentlich. `firebase-config.json` ist die normale öffentliche Web-Konfiguration.
 4. Nie gegen das echte Haus testen. Die Tests arbeiten offline mit erfundenen Schlüsseln.
-5. Jede Änderung auf `main` geht nach bestandenen Tests automatisch live (`.github/workflows`). Deshalb größere Änderungen als Pull Request. Die Prüfung nie abschalten, umgehen oder Tests nur löschen, damit sie grün wird. Den Cache-Namen in `app/sw.js` setzt die Veröffentlichung selbst.
+5. Jede Änderung auf `main` geht nach bestandenen Tests automatisch live (`.github/workflows`). `main` ist geschützt: Änderungen kommen als Pull Request und brauchen die Freigabe der Besitzerin. Die Prüfung nie abschalten, umgehen oder Tests nur löschen, damit sie grün wird. Den Cache-Namen in `app/sw.js` setzt die Veröffentlichung selbst.
    Vor jeder Arbeit den neuesten Stand von `main` holen, denn mehrere Personen und KI-Assistenten arbeiten mit.
 6. Texte der Nutzer immer mit `esc()` ausgeben. Keine doppelten `id`.
 7. Kein zusätzliches Framework, kein Konto, kein Bezug auf eine bestimmte KI in der App.

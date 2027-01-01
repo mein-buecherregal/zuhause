@@ -1057,6 +1057,12 @@ $('pf').onclick=e=>{
   else if(d.s)save([['names',{['s'+d.s[0]]:d.s.slice(1)}]]);
 };
 
+// Sicherungskopie: alle Daten als Datei, ohne Haus-Schlüssel und ohne die Zugänge für Mitteilungen
+$('bak').onclick=async()=>{const S=t=>{$('bakt').textContent=t};if(!(live.t&&live.l))return S('Gerade nicht verbunden. Bitte mit Internet noch einmal versuchen.');
+  const o=m=>Object.fromEntries([...m].filter(([k])=>!k.startsWith('push_'))),t=o(server),l=o(logs),n=Object.keys(t).length,e=Object.values(l).reduce((s,x)=>s+Object.values(x.e||{}).filter(Boolean).length,0),
+    name=`Zuhause-Sicherung_${day(0)}.json`,f=new File([JSON.stringify({app:'zuhause',version:1,zeit:new Date().toISOString(),tasks:t,log:l})],name,{type:'application/json'}),fertig=`Gesichert: ${n} Einträge und ${e} Protokolleinträge.`;
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return S(fertig)}catch(x){if(x?.name==='AbortError')return S('Nicht gespeichert.')}
+  const u=URL.createObjectURL(f),k=document.createElement('a');k.href=u;k.download=name;document.body.append(k);k.click();k.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);S(fertig)};
 $('inv').onclick=async()=>{const url=ZUHAUSE.link();if(navigator.share)try{await navigator.share({title:'Zuhause',url});return}catch(e){if(e?.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);$('invt').textContent='Link kopiert.'}catch{$('invt').textContent=url}};
 // Woche und Pause
