@@ -7,7 +7,7 @@ Haushalts-App für zwei: Aufgaben, Routine, Ziele und Auswertung. Läuft unter h
 ## Mitarbeiten mit ChatGPT (Codex)
 1. In ChatGPT unter Codex dein GitHub-Konto verbinden und dieses Projekt auswählen. Taucht es dort nicht auf, muss die Besitzerin des Projekts die Codex-Erweiterung in GitHub einmal für `zuhause` freigeben. Ohne diese Freigabe geht es mit Codex auf dem eigenen Computer: Projekt mit `git clone https://github.com/mein-buecherregal/zuhause` holen und den Ordner in Codex öffnen.
 2. Beschreiben, was sich ändern soll. Die Regeln in `AGENTS.md` liest Codex selbst.
-3. Den Vorschlag als Pull Request öffnen. Ist die Prüfung grün, gibt ihn die Besitzerin des Projekts frei („Approve“). Danach kann er zusammengeführt werden („Merge“) und geht online.
+3. Den Vorschlag als Pull Request öffnen und zusammenführen („Merge“), am besten erst nach grüner Prüfung. Eine Freigabe ist nicht nötig. Danach laufen die Tests, und nur wenn sie bestehen, geht die Änderung online.
 
 **Nie den Einladungslink eures Hauses in ChatGPT, den Code oder einen Kommentar schreiben.** Alles hinter `#haus=` ist der Schlüssel zu den Daten, und dieses Projekt ist öffentlich.
 
