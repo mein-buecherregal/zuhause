@@ -1,0 +1,49 @@
+# Jede Änderung wird gebaut und geprüft. Auf main geht sie danach automatisch online, aber nur wenn alles besteht.
+name: Prüfen und veröffentlichen
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zuhause-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Bauen
+        run: python3 bauen.py
+      - name: Testumgebung
+        run: |
+          pip install playwright==1.63.0
+          playwright install --with-deps chromium
+          cd tests && npm install --no-audit --no-fund
+      - name: Testen
+        run: python3 testen.py
+      - name: Offline-Speicher erneuern
+        run: sed -i -E "s/zuhause-v[0-9]+/zuhause-v$((1000 + GITHUB_RUN_NUMBER))/" app/sw.js && grep -q "zuhause-v$((1000 + GITHUB_RUN_NUMBER))" app/sw.js
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with: { path: app }
+  veroeffentlichen:
+    needs: pruefen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - id: seite
+        uses: actions/deploy-pages@v4
